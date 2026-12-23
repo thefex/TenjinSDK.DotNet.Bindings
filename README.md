@@ -5,10 +5,12 @@ This package is **not affiliated with Tenjin**.
 
 | Platform | Project | Native SDK | NuGet id |
 | --- | --- | --- | --- |
-| iOS | [`TenjinSDK.iOS`](TenjinSDK.iOS) | [tenjin-ios-sdk 1.20.1](https://github.com/tenjin/tenjin-ios-sdk/releases/tag/1.20.1) | `TenjinSDK.DotNet.Bindings` |
-| Android | [`TenjinSDK.Android`](TenjinSDK.Android) | [tenjin-android-sdk 2.0.2](https://github.com/tenjin/tenjin-android-sdk/releases/tag/2.0.2) | `TenjinSDK.DotNet.Bindings.Android` |
+| iOS | [`TenjinSDK.iOS`](TenjinSDK.iOS) | [tenjin-ios-sdk 1.21.0](https://github.com/tenjin/tenjin-ios-sdk/releases/tag/1.21.0) | `TenjinSDK.DotNet.Bindings` |
+| Android | [`TenjinSDK.Android`](TenjinSDK.Android) | [tenjin-android-sdk 2.1.1](https://github.com/tenjin/tenjin-android-sdk/releases/tag/2.1.1) | `TenjinSDK.DotNet.Bindings.Android` |
 
-Both target **.NET 10** (`net10.0-ios` / `net10.0-android`).
+Both target **.NET 11** (`net11.0-ios` / `net11.0-android`) and need the .NET 11 SDK with the
+`ios` / `android` workloads. Minimum OS versions: iOS 14.3, Android 7.0 (API 24).
+Apps still on .NET 10 should stay on the 1.20.1 (iOS) / 2.0.2 (Android) packages.
 
 ## Install
 
@@ -82,8 +84,8 @@ buttons to initialize/connect, send events and transactions, set a customer user
 and read the analytics installation id.
 
 ```bash
-dotnet build TenjinSDK.Sample/TenjinSDK.Sample.csproj -f net10.0-android
-dotnet build TenjinSDK.Sample/TenjinSDK.Sample.csproj -f net10.0-ios
+dotnet build TenjinSDK.Sample/TenjinSDK.Sample.csproj -f net11.0-android
+dotnet build TenjinSDK.Sample/TenjinSDK.Sample.csproj -f net11.0-ios
 ```
 
 Notable bits the sample demonstrates:
@@ -92,10 +94,10 @@ Notable bits the sample demonstrates:
   output into the .NET debug console via `SetLogHandler`. The Android SDK has no
   logging toggle; it writes to logcat under the `Tenjin` tag by default.
 - **Advertising ID (GAID)** — Tenjin reads the GAID via reflection. The sample pulls
-  `play-services-ads-identifier` (plus `basement`/`tasks`) straight from Google's
+  `play-services-ads-identifier` (plus `base`/`basement`/`tasks`) straight from Google's
   Maven repo as runtime-only libraries and adds the `com.google.android.gms.permission.AD_ID`
   manifest permission. (The `Xamarin.GooglePlayServices.*` NuGet bindings are avoided
-  because they emit duplicate `com.google.android.gms.*` manifests the .NET 10 manifest
+  because they emit duplicate `com.google.android.gms.*` manifests the .NET 11 manifest
   merger rejects.)
 
 > If a Rider partial build fails with `CS0006 … TenjinSDK.iOS.dll could not be found`,
@@ -108,8 +110,8 @@ The Android binding declares the SDK's Maven dependencies so consuming apps pick
 up transitively:
 
 - `org.jetbrains.kotlin:kotlin-stdlib` (the SDK is partly Kotlin)
-- `androidx.room:room-runtime` (pinned to 2.5.x to stay ABI-compatible with the SDK's
-  Room-generated code)
+- `androidx.room:room-runtime` (2.8.x; the SDK is compiled against 2.5.1, and every Room and
+  SQLite member it references still exists in 2.8.5)
 - `com.google.code.gson:gson`
 - `com.android.installreferrer:installreferrer`
 
@@ -131,12 +133,22 @@ dotnet build TenjinSDK.iOS/TenjinSDK.iOS.csproj -c Release       # iOS nupkg
 dotnet build TenjinSDK.Android/TenjinSDK.Android.csproj -c Release # Android nupkg
 ```
 
+To pack both into a local feed (`dist/` is git-ignored):
+
+```bash
+dotnet pack TenjinSDK.iOS/TenjinSDK.iOS.csproj -c Release -o dist
+dotnet pack TenjinSDK.Android/TenjinSDK.Android.csproj -c Release -o dist
+```
+
 A repo-local [`nuget.config`](nuget.config) clears any machine-wide local feeds so the
 solution restores reproducibly from nuget.org.
 
-The .NET for iOS workload pins an Xcode version (27.1.x needs Xcode 27.1). If a different
+The .NET for iOS workload pins an Xcode version (27.3.x needs Xcode 27.3). If a different
 Xcode is selected on the machine, point the build at the right one:
 
 ```bash
-dotnet build TenjinSDK.Sample/TenjinSDK.Sample.csproj -f net10.0-ios -p:XcodeLocation=/Applications/Xcode27_1.app
+dotnet build TenjinSDK.Sample/TenjinSDK.Sample.csproj -f net11.0-ios -p:XcodeLocation=/Applications/Xcode.app
 ```
+
+.NET 11 Android builds need **JDK 21** or newer (`XA0031` otherwise). If the default JDK is
+older, pass one explicitly, for example with `-p:JavaSdkDirectory=/path/to/jdk-21`.

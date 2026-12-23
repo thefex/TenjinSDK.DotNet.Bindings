@@ -1,14 +1,15 @@
 <Project Sdk="Microsoft.NET.Sdk">
     <PropertyGroup>
-        <TargetFramework>net10.0-ios</TargetFramework>
+        <TargetFramework>net11.0-ios</TargetFramework>
         <Nullable>enable</Nullable>
         <ImplicitUsings>true</ImplicitUsings>
         <IsBindingProject>true</IsBindingProject>
         <SupportedOSPlatformVersion>14.3</SupportedOSPlatformVersion>
-        <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
+        <!-- Off under 'dotnet pack', which would otherwise skip the build and fail on a clean tree (NU5026). -->
+        <GeneratePackageOnBuild Condition="'$(_IsPacking)' != 'true'">true</GeneratePackageOnBuild>
         <PackageId>TenjinSDK.DotNet.Bindings</PackageId>
         <RuntimeIdentifiers>ios-arm64; iossimulator-arm64;iossimulator-x64</RuntimeIdentifiers>
-        <Version>1.20.1</Version>
+        <Version>1.21.0</Version>
         <Authors>Przemysław Raciborski [thefex]</Authors>
         <Description>.net-ios bindings for TenjinSDK. This package is not affiliated with TenjinSDK at all.</Description>
         <Configurations>Debug;Release;AppStore;AdHoc</Configurations>
