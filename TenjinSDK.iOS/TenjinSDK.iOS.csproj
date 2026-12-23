@@ -5,7 +5,8 @@
         <ImplicitUsings>true</ImplicitUsings>
         <IsBindingProject>true</IsBindingProject>
         <SupportedOSPlatformVersion>14.3</SupportedOSPlatformVersion>
-        <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
+        <!-- Off under 'dotnet pack', which would otherwise skip the build and fail on a clean tree (NU5026). -->
+        <GeneratePackageOnBuild Condition="'$(_IsPacking)' != 'true'">true</GeneratePackageOnBuild>
         <PackageId>TenjinSDK.DotNet.Bindings</PackageId>
         <RuntimeIdentifiers>ios-arm64; iossimulator-arm64;iossimulator-x64</RuntimeIdentifiers>
         <Version>1.21.0</Version>

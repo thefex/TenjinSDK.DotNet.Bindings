@@ -5,7 +5,8 @@
         <ImplicitUsings>true</ImplicitUsings>
         <IsBindingProject>true</IsBindingProject>
         <SupportedOSPlatformVersion>24</SupportedOSPlatformVersion>
-        <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
+        <!-- Off under 'dotnet pack', which would otherwise skip the build and fail on a clean tree (NU5026). -->
+        <GeneratePackageOnBuild Condition="'$(_IsPacking)' != 'true'">true</GeneratePackageOnBuild>
         <PackageId>TenjinSDK.DotNet.Bindings.Android</PackageId>
         <Version>2.1.1</Version>
         <Authors>Przemysław Raciborski [thefex]</Authors>
