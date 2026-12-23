@@ -94,7 +94,7 @@ Notable bits the sample demonstrates:
   output into the .NET debug console via `SetLogHandler`. The Android SDK has no
   logging toggle; it writes to logcat under the `Tenjin` tag by default.
 - **Advertising ID (GAID)** — Tenjin reads the GAID via reflection. The sample pulls
-  `play-services-ads-identifier` (plus `basement`/`tasks`) straight from Google's
+  `play-services-ads-identifier` (plus `base`/`basement`/`tasks`) straight from Google's
   Maven repo as runtime-only libraries and adds the `com.google.android.gms.permission.AD_ID`
   manifest permission. (The `Xamarin.GooglePlayServices.*` NuGet bindings are avoided
   because they emit duplicate `com.google.android.gms.*` manifests the .NET 11 manifest

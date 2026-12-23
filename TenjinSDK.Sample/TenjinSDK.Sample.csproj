@@ -66,7 +66,7 @@
 	</ItemGroup>
 
 	<ItemGroup>
-		<PackageReference Include="Microsoft.Maui.Controls" Version="$(MauiVersion)" />
+		<PackageReference Include="Microsoft.Maui.Controls" Version="11.0.20" />
 		<PackageReference Include="Microsoft.Extensions.Logging.Debug" Version="11.0.1" />
 	</ItemGroup>
 
@@ -81,14 +81,15 @@
 		     runtime-only libraries (the Xamarin.GooglePlayServices NuGet bindings emit
 		     duplicate com.google.android.gms.* manifests the .NET 11 merger rejects).
 		     AndroidX core/fragment that basement needs is already supplied by MAUI. -->
-		<AndroidMavenLibrary Include="com.google.android.gms:play-services-ads-identifier" Version="18.0.1" Repository="Google" Bind="false" />
-		<AndroidMavenLibrary Include="com.google.android.gms:play-services-basement" Version="18.1.0" Repository="Google" Bind="false" />
-		<AndroidMavenLibrary Include="com.google.android.gms:play-services-tasks" Version="18.0.2" Repository="Google" Bind="false" />
-		<!-- These AndroidX deps of play-services-basement are already supplied by MAUI,
+		<AndroidMavenLibrary Include="com.google.android.gms:play-services-ads-identifier" Version="18.3.0" Repository="Google" Bind="false" />
+		<AndroidMavenLibrary Include="com.google.android.gms:play-services-base" Version="18.11.1" Repository="Google" Bind="false" />
+		<AndroidMavenLibrary Include="com.google.android.gms:play-services-basement" Version="18.12.1" Repository="Google" Bind="false" />
+		<AndroidMavenLibrary Include="com.google.android.gms:play-services-tasks" Version="18.4.1" Repository="Google" Bind="false" />
+		<!-- These AndroidX deps of play-services-base/basement are already supplied by MAUI,
 		     so tell the Java dependency verifier not to require separate packages. -->
 		<AndroidIgnoredJavaDependency Include="androidx.collection:collection:1.0.0" />
-		<AndroidIgnoredJavaDependency Include="androidx.core:core:1.2.0" />
-		<AndroidIgnoredJavaDependency Include="androidx.fragment:fragment:1.0.0" />
+		<AndroidIgnoredJavaDependency Include="androidx.core:core:1.10.0" />
+		<AndroidIgnoredJavaDependency Include="androidx.fragment:fragment:1.1.0" />
 	</ItemGroup>
 
 </Project>
