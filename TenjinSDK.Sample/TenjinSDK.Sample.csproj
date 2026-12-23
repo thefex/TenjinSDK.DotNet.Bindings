@@ -2,8 +2,8 @@
 
 	<PropertyGroup>
 		<!-- Tenjin bindings cover iOS and Android only, so this sample targets just those. -->
-		<TargetFrameworks>net10.0-android</TargetFrameworks>
-		<TargetFrameworks Condition="!$([MSBuild]::IsOSPlatform('linux'))">$(TargetFrameworks);net10.0-ios</TargetFrameworks>
+		<TargetFrameworks>net11.0-android</TargetFrameworks>
+		<TargetFrameworks Condition="!$([MSBuild]::IsOSPlatform('linux'))">$(TargetFrameworks);net11.0-ios</TargetFrameworks>
 
 		<!-- Note for MacCatalyst:
 		The default runtime is maccatalyst-x64, except in Release config, in which case the default is maccatalyst-x64;maccatalyst-arm64.
@@ -42,7 +42,7 @@
 
 		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'ios'">15.0</SupportedOSPlatformVersion>
 		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'maccatalyst'">15.0</SupportedOSPlatformVersion>
-		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android'">21.0</SupportedOSPlatformVersion>
+		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android'">24.0</SupportedOSPlatformVersion>
 		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows'">10.0.17763.0</SupportedOSPlatformVersion>
 		<TargetPlatformMinVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows'">10.0.17763.0</TargetPlatformMinVersion>
 	</PropertyGroup>
@@ -67,7 +67,7 @@
 
 	<ItemGroup>
 		<PackageReference Include="Microsoft.Maui.Controls" Version="$(MauiVersion)" />
-		<PackageReference Include="Microsoft.Extensions.Logging.Debug" Version="10.0.0" />
+		<PackageReference Include="Microsoft.Extensions.Logging.Debug" Version="11.0.1" />
 	</ItemGroup>
 
 	<!-- Reference the matching Tenjin binding per platform. -->
@@ -79,7 +79,7 @@
 		<!-- Play Services advertising-id provider that Tenjin probes for at runtime to
 		     read the GAID used for attribution. Pulled straight from Google's Maven as
 		     runtime-only libraries (the Xamarin.GooglePlayServices NuGet bindings emit
-		     duplicate com.google.android.gms.* manifests the .NET 10 merger rejects).
+		     duplicate com.google.android.gms.* manifests the .NET 11 merger rejects).
 		     AndroidX core/fragment that basement needs is already supplied by MAUI. -->
 		<AndroidMavenLibrary Include="com.google.android.gms:play-services-ads-identifier" Version="18.0.1" Repository="Google" Bind="false" />
 		<AndroidMavenLibrary Include="com.google.android.gms:play-services-basement" Version="18.1.0" Repository="Google" Bind="false" />
